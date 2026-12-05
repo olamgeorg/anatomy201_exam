@@ -1,10 +1,12 @@
+import {makeMore} from './data3'
+import {makeExtra} from './data2'
 // Every question is drawn only from the ANA 201 Henry-Blinks notes. s = printed page of the notes.
 // The FIRST option is the correct one; the app shuffles options on every attempt.
 export type Diff='easy'|'medium'|'hard'
 export type Q={id:number;t:string;d:Diff;q:string;o:string[];e:string;s:string}
 let n=0
 const q=(t:string,d:Diff,s:string,qq:string,e:string,...o:string[]):Q=>({id:++n,t,d,q:qq,o,e,s})
-export const QS:Q[]=[
+const BASE:Q[]=[
 q('Wrist & Carpus','easy','p.15','Which carpal bone is most frequently fractured?','The scaphoid is the most frequently fractured carpal bone and may heal poorly because its blood supply enters distally.','Scaphoid','Lunate','Triquetrum','Pisiform'),
 q('Wrist & Carpus','easy','p.7','Proximal carpal row, lateral to medial, is:','Mnemonic "Students Like To Practise": Scaphoid, Lunate, Triquetrum, Pisiform.','Scaphoid, Lunate, Triquetrum, Pisiform','Trapezium, Trapezoid, Capitate, Hamate','Scaphoid, Triquetrum, Lunate, Pisiform','Pisiform, Triquetrum, Lunate, Scaphoid'),
 q('Wrist & Carpus','medium','p.20','Why does the ulna not take part in the radiocarpal (wrist) joint?','The radius and the articular disc of the distal radio-ulnar joint articulate with the proximal carpal row. The disc separates the ulna from the carpals.','The articular disc separates the ulna from the proximal carpal row','The ulnar styloid reaches farther distally than the radial styloid','The ulna articulates only with the pisiform','The ulna is fused to the radius at its distal end'),
@@ -54,4 +56,5 @@ q('Terms & Planes','medium','p.3','The frontal (coronal) plane divides the body 
 q('Lymph & Veins','easy','p.8','The usual site for venepuncture in the upper limb is the:','The median cubital vein connects the cephalic and basilic veins in the cubital fossa.','Median cubital vein','Axillary vein','Brachial vein','Cephalic vein at the shoulder'),
 q('Lymph & Veins','medium','p.8','Breast cancer spreads to which nodes, making their enlargement clinically important?','It spreads to the axillary nodes.','Axillary nodes','Cubital nodes','Deep cervical nodes','Inguinal nodes'),
 ]
+export const QS:Q[]=[...BASE,...makeExtra(q),...makeMore(q)]
 export const TOPICS=['All',...Array.from(new Set(QS.map(x=>x.t)))]
